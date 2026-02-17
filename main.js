@@ -70,13 +70,6 @@ const server = createServer(async (req, res) => {
     else if (req.method === "GET" && req.url.startsWith('/file/')) {
         const fileName = decodeURIComponent(req.url.replace('/file/', ''));
         const filePath = join(uploadPath, fileName);
-        if (!access(filePath)) {
-            res.writeHead(404, { "content-type": "application/json" });
-            res.end(JSON.stringify({
-                statusCode: 404,
-                message: "file not fount"
-            }))
-        }
         try {
             await access(filePath)
         } catch (error) {
